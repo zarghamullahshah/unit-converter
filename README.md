@@ -4,6 +4,8 @@ A small, dependency-free unit conversion library for Node.js — length, weight 
 
 ## Web demo
 
+**Live demo:** https://zarghamullahshah.github.io/unit-converter/
+
 `index.html` is a working converter in the browser — length, weight and
 temperature tabs, live results, unit swap and one-click examples. It loads
 `src/convert.js` directly (the library also attaches to `window` as
