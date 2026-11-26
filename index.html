@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit Converter — length, weight and temperature</title>
+<meta name="description" content="Convert length, weight and temperature in your browser. Free, no sign-up, runs entirely on your device.">
+<link rel="stylesheet" href="css/demo.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Unit Converter</h1>
+    <p class="lede">Length, weight and temperature — converted instantly, on your device. No sign-up, no server, nothing uploaded.</p>
+  </header>
+
+  <div class="converter" role="region" aria-label="Unit converter">
+    <div class="tabs" role="tablist" aria-label="Conversion type">
+      <button class="tab on" role="tab" aria-selected="true" data-cat="length">Length</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="weight">Weight</button>
+      <button class="tab" role="tab" aria-selected="false" data-cat="temperature">Temperature</button>
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="value">Value</label>
+        <input id="value" type="number" step="any" value="5" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="from">From</label>
+        <select id="from"></select>
+      </div>
+      <button class="swap" id="swap" type="button" title="Swap units" aria-label="Swap units">&#8646;</button>
+      <div class="field">
+        <label for="to">To</label>
+        <select id="to"></select>
+      </div>
+    </div>
+
+    <p class="result" id="result" aria-live="polite"></p>
+    <p class="hint" id="hint"></p>
+
+    <div class="examples">
+      <span>Try:</span>
+      <button type="button" data-ex="length|5|km|mi">5 km → miles</button>
+      <button type="button" data-ex="weight|2|lb|kg">2 lb → kg</button>
+      <button type="button" data-ex="temperature|100|C|F">100 °C → °F</button>
+      <button type="button" data-ex="length|6|ft|cm">6 ft → cm</button>
+    </div>
+  </div>
+
+  <section class="about">
+    <h2>How it works</h2>
+    <p>The same conversion code that ships as the <code>unit-converter-js</code> Node library runs this page — the library is loaded straight into the browser, so the numbers here and in the library always agree. Length converts through metres, weight through kilograms, temperature through Celsius. Bad input is rejected with a clear error instead of a wrong number.</p>
+    <p><a href="https://github.com/zarghamullahshah/unit-converter">Source code and tests on GitHub</a> · <code>npm test</code> runs the suite.</p>
+  </section>
+</main>
+<script src="src/convert.js"></script>
+<script src="js/demo.js"></script>
+</body>
+</html>

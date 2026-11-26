@@ -1,6 +1,14 @@
 # Unit Converter (JavaScript / Node.js)
 
-A small, dependency-free unit conversion library for Node.js — length, weight and temperature, with strict input validation and a full test suite using Node's built-in test runner.
+A small, dependency-free unit conversion library for Node.js — length, weight and temperature, with strict input validation and a full test suite using Node's built-in test runner. It also ships as a web demo: open `index.html` in a browser and convert without installing anything.
+
+## Web demo
+
+`index.html` is a working converter in the browser — length, weight and
+temperature tabs, live results, unit swap and one-click examples. It loads
+`src/convert.js` directly (the library also attaches to `window` as
+`UnitConverter` when there is no `module`), so the page and the library can
+never disagree on a number.
 
 ## Usage
 
@@ -29,7 +37,10 @@ npm test   # uses node --test, no dependencies to install
 ## Project structure
 
 ```
-├── src/convert.js        # The conversion library
+├── index.html            # Web demo (GitHub Pages)
+├── css/demo.css          # Demo styling
+├── js/demo.js            # Demo wiring (uses window.UnitConverter)
+├── src/convert.js        # The conversion library (Node + browser)
 └── test/convert.test.js  # Tests (node:test + node:assert)
 ```
 

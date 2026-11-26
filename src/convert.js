@@ -63,4 +63,10 @@ function convertTemperature(value, from, to) {
   return celsius + 273.15; // to K
 }
 
-module.exports = { convertLength, convertWeight, convertTemperature };
+/* Works in Node (require) and in the browser (window.UnitConverter),
+   so the same code powers the library and the web demo. */
+if (typeof module !== 'undefined' && module.exports) {
+  module.exports = { convertLength, convertWeight, convertTemperature };
+} else if (typeof window !== 'undefined') {
+  window.UnitConverter = { convertLength, convertWeight, convertTemperature };
+}
