@@ -12,14 +12,20 @@ var UNITS = {
     ['kg', 'Kilograms (kg)'], ['g', 'Grams (g)'], ['mg', 'Milligrams (mg)'],
     ['lb', 'Pounds (lb)'], ['oz', 'Ounces (oz)'], ['t', 'Tonnes (t)']
   ],
-  temperature: [['C', 'Celsius (°C)'], ['F', 'Fahrenheit (°F)'], ['K', 'Kelvin (K)']]
+  temperature: [['C', 'Celsius (°C)'], ['F', 'Fahrenheit (°F)'], ['K', 'Kelvin (K)']],
+  volume: [
+    ['L', 'Litres (L)'], ['mL', 'Millilitres (mL)'], ['m3', 'Cubic metres (m³)'],
+    ['gal', 'US gallons (gal)'], ['qt', 'US quarts (qt)'], ['pt', 'US pints (pt)'],
+    ['cup', 'US cups (cup)'], ['floz', 'US fluid ounces (fl oz)']
+  ]
 };
 
-var DEFAULTS = { length: ['km', 'mi'], weight: ['kg', 'lb'], temperature: ['C', 'F'] };
+var DEFAULTS = { length: ['km', 'mi'], weight: ['kg', 'lb'], temperature: ['C', 'F'], volume: ['gal', 'L'] };
 var CONVERT = {
   length: function (v, a, b) { return window.UnitConverter.convertLength(v, a, b); },
   weight: function (v, a, b) { return window.UnitConverter.convertWeight(v, a, b); },
-  temperature: function (v, a, b) { return window.UnitConverter.convertTemperature(v, a, b); }
+  temperature: function (v, a, b) { return window.UnitConverter.convertTemperature(v, a, b); },
+  volume: function (v, a, b) { return window.UnitConverter.convertVolume(v, a, b); }
 };
 
 var category = 'length';

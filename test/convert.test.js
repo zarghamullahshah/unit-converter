@@ -44,3 +44,33 @@ test('invalid input throws', () => {
   assert.throws(() => convertWeight(5, 'stone', 'kg'), RangeError);
   assert.throws(() => convertTemperature(5, 'C', 'R'), RangeError);
 });
+
+const { convertVolume } = require('../src/convert');
+
+test('volume: one US gallon to litres', () => {
+  approx(convertVolume(1, 'gal', 'L'), 3.785411784);
+});
+
+test('volume: cups to millilitres', () => {
+  approx(convertVolume(1, 'cup', 'mL'), 236.5882365);
+});
+
+test('volume: cubic metres to litres', () => {
+  approx(convertVolume(2, 'm3', 'L'), 2000);
+});
+
+test('volume: fluid ounces to pints', () => {
+  approx(convertVolume(16, 'floz', 'pt'), 1);
+});
+
+test('volume: same unit returns input', () => {
+  approx(convertVolume(7, 'qt', 'qt'), 7);
+});
+
+test('volume: unknown unit throws RangeError', () => {
+  assert.throws(() => convertVolume(1, 'bucket', 'L'), RangeError);
+});
+
+test('volume: non-number throws TypeError', () => {
+  assert.throws(() => convertVolume('1', 'L', 'mL'), TypeError);
+});
